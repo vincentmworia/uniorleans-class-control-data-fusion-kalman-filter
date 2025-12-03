@@ -1,3 +1,7 @@
+% Kalman Analogy; prediction helps e.g. if you close your eyes you can walk
+% If you open, you are better walking;
+% if you are drunk you can see but your model is affected, so measurement uncertainty
+
 function DD=DistanceBalise1(x0);
 % Equation de sortie = distance à balise B (xb, yb)
 % Etat x0 = (x,y,theta)
