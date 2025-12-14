@@ -6,12 +6,12 @@ C  = [2 3;
 
 xbar  = [0; 0];                    % prior mean
 Gx    = diag([1000 1000]);         % prior covariance (very uncertain)
-Gbeta = diag([1 4 4]);             % measurement noise (eqn 1 more precise)
+Gbeta = diag([1 4 4]);             % measurement noise (eqn 1 more precise; We assign element of trust to the measurements)
 
 %% Kalman / BLUE update
 y_tilde = y - C*xbar;              % innovation
 Gy      = C*Gx*C.' + Gbeta;        % innovation covariance
-K       = (Gx*C.')/Gy;             % Kalman gain (avoid inv())
+K       = (Gx*C.')/Gy;             % Kalman gain 
 xhat    = xbar + K*y_tilde;        % posterior mean
 Geps    = Gx - K*C*Gx;             % posterior covariance
 
@@ -28,9 +28,8 @@ plot_cov_ellipse(xhat, Geps, 1, '-', 'Posterior 1σ');
 xlabel('x_1'); ylabel('x_2'); title('Uncertainty shrink in x-space');
 legend('Location','best'); box on;
 
-%% ---- helper: covariance ellipse ----
-function h = plot_cov_ellipse(mu,Sigma,nsig,ls,labeltxt)
-    % nsig = 1 for 1σ, 2 for 2σ, etc.
+%% ---- covariance ellipse ----
+function h = plot_cov_ellipse(mu,Sigma,nsig,ls,labeltxt) 
     if nargin<3, nsig = 1; end
     if nargin<4, ls = '-'; end
     if nargin<5, labeltxt = ''; end

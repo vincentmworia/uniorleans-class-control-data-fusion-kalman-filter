@@ -1,3 +1,6 @@
+clc;
+clear;
+
 y=[5;10;8;14;17];        % Measurements of angular speed Ω (rad/s)
 C=[4 0;10 1;10 5;13 5;15 3];  % Design matrix built from U (voltage) and Tr (torque)
 xbar=[1;-1];              % Prior estimate of parameters x = [x1; x2]

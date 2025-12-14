@@ -6,7 +6,7 @@
 % version :  Prediction and Correction are separated  
 
 close all;
-clear all; 
+clear; 
 
 A0 = [0.5 0; 0 1];
 A1 = [1 -1; 1 1];
